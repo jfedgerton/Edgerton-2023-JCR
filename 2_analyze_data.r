@@ -16,6 +16,10 @@ data_for_analysis$p_polity2_sqr <- data_for_analysis$p_polity2^2
 data_for_analysis$excluded_20_years <- ifelse(data_for_analysis$excluded_10_years == 1, 1, data_for_analysis$excluded_20_years)
 data_for_analysis$excluded_30_years <- ifelse(data_for_analysis$excluded_20_years == 1, 1, data_for_analysis$excluded_30_years)
 data_for_analysis$excluded_30_years <- ifelse(data_for_analysis$excluded_10_years == 1, 1, data_for_analysis$excluded_30_years)
+## Fix (Dec 2026): rebuild the 20/30-year treatment from the cumulative components above.
+## Previously these stayed as the non-cumulative 11-20 and 21-30 year bands from 1_clean_merge_data.r.
+data_for_analysis$excluded_sunni_20_yrs <- ifelse(data_for_analysis$excluded_20_years == 1 & data_for_analysis$sunni_20_years == 1, 1, 0)
+data_for_analysis$excluded_sunni_30_yrs <- ifelse(data_for_analysis$excluded_30_years == 1 & data_for_analysis$sunni_30_years == 1, 1, 0)
 
 ## Simple models
 data_for_analysis$petroleum_s[is.na(data_for_analysis$petroleum_s)] <- 0
@@ -163,6 +167,10 @@ data_for_analysis$sunni_30_years <- ifelse(data_for_analysis$sunni_10_years == 1
 data_for_analysis$excluded_20_years <- ifelse(data_for_analysis$excluded_10_years == 1, 1, data_for_analysis$excluded_20_years)
 data_for_analysis$excluded_30_years <- ifelse(data_for_analysis$excluded_20_years == 1, 1, data_for_analysis$excluded_30_years)
 data_for_analysis$excluded_30_years <- ifelse(data_for_analysis$excluded_10_years == 1, 1, data_for_analysis$excluded_30_years)
+## Fix (Dec 2026): rebuild the 20/30-year treatment from the cumulative components above.
+## Previously these stayed as the non-cumulative 11-20 and 21-30 year bands from 1_clean_merge_data.r.
+data_for_analysis$excluded_sunni_20_yrs <- ifelse(data_for_analysis$excluded_20_years == 1 & data_for_analysis$sunni_20_years == 1, 1, 0)
+data_for_analysis$excluded_sunni_30_yrs <- ifelse(data_for_analysis$excluded_30_years == 1 & data_for_analysis$sunni_30_years == 1, 1, 0)
 
 ## Simple models
 data_for_analysis$petroleum_s[is.na(data_for_analysis$petroleum_s)] <- 0
@@ -604,6 +612,7 @@ matched_data_regs <- texreg(
   list(matched_10_yrs_tr, matched_20_yrs_tr, matched_30_yrs_tr), stars = 0.05
 )
 
+dir.create("summary_stats", showWarnings = F)
 write.table(matched_data_regs, file = "summary_stats/appendix_table_6.txt")
 
 fe_10_yrs_int_check <- fepois(count ~ excluded_sunni_10_yrs * nlights_calib_mean + log(pop_gpw_sum) + offset(log(pop_gpw_sum)) | country_name + year, data = data_for_analysis)

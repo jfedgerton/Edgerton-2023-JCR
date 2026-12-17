@@ -24,9 +24,13 @@ lapply(packages, library, character.only = T)
 
 
 
-working_directory <- "Dissertation/Out group foreign fighters/revision/replication/"
+## Run from the repository root (the folder containing this file).
+## Fix (Dec 2026): removed a hard-coded path to the author's machine.
 
-setwd(working_directory)
+## Fix (Dec 2026): state the variance estimator explicitly. fixest 0.10.4 (used for the
+## published results) clustered by the first fixed effect (country_name) by default; newer
+## fixest releases changed this default. This pins the clustering explicitly.
+fixest::setFixest_vcov(no_FE = "iid", one_FE = "cluster", two_FE = "cluster")
 
 ## For replication 
 #how_done <- sessionInfo()
