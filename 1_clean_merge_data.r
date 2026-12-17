@@ -380,7 +380,7 @@ country_data$cname[country_data$cname == "Bosnia and Herzegovina"] <- "Bosnia-He
 country_data$cname[country_data$cname == "Germany"] <- "German Federal Republic"
 country_data$cname[country_data$cname == "Pakistan (1971-)"] <- "Pakistan"
 country_data$cname[country_data$cname == "Sudan (2012-)"] <- "Sudan"
-country_data$cname[country_data$cname == "Sudan (-2011)"] <- "Sudan"
+country_data <- subset(country_data, cname != "Sudan (-2011)")
 country_data$cname[country_data$cname == "Yemen"] <- "Yemen (Arab Republic of Yemen)"
 
 kosovo <- subset(country_data, cname == "Albania")
